@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ทำบิลมัดจำ | GOLF DESIGN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin-auth.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <style>
+        :root {
+            font-family: Inter, 'Noto Sans Lao', sans-serif;
+            color: #172232;
+            background: #f2f4f7;
+            font-size: 16px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button,
+        a {
+            touch-action: manipulation
+        }
+
+        .top {
+            background: #101a2b;
+            color: white;
+            padding: 17px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: .06em
+        }
+
+        .top a {
+            color: #d8e1ee;
+            text-decoration: none;
+            font-size: 14px
+        }
+
+        .page {
+            max-width: 1660px;
+            margin: auto;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: minmax(370px, 500px) minmax(0, 1fr);
+            gap: 28px;
+            align-items: start
+        }
+
+        .intro h1 {
+            font-size: 28px;
+            margin: 0 0 6px
+        }
+
+        .intro p {
+            margin: 0;
+            color: #677489;
+            line-height: 1.6
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e2e7ee;
+            border-radius: 16px;
+            padding: 22px;
+            margin-top: 16px;
+            box-shadow: 0 8px 25px #17223209
+        }
+
+        .panel h2 {
+            font-size: 17px;
+            margin: 0 0 17px
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .field.full {
+            grid-column: 1/-1
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 7px;
+            color: #465268
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            border: 1px solid #d5dce5;
+            border-radius: 9px;
+            padding: 10px 11px;
+            background: white;
+            color: #172232;
+            min-width: 0
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: 2px solid #d6a5aa;
+            border-color: #b21729
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #6a788b;
+            line-height: 1.55;
+            margin: 10px 0 0
+        }
+
+        .items {
+            display: grid;
+            gap: 12px
+        }
+
+        .item {
+            padding: 14px;
+            background: #f7f8fa;
+            border: 1px solid #e5e9ee;
+            border-radius: 10px
+        }
+
+        .item-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px
+        }
+
+        .remove {
+            border: 0;
+            background: transparent;
+            color: #b7192d;
+            cursor: pointer;
+            font-size: 13px
+        }
+
+        .add {
+            margin-top: 12px;
+            border: 1px dashed #b91c30;
+            color: #a41629;
+            background: white;
+            padding: 10px;
+            width: 100%;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        .summary {
+            display: grid;
+            gap: 8px;
+            font-size: 14px
+        }
+
+        .sumline {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .sumline strong {
+            white-space: nowrap
+        }
+
+        .sumline.total {
+            border-top: 1px solid #e3e7ed;
+            padding-top: 12px;
+            font-size: 16px
+        }
+
+        .warning {
+            color: #a31524;
+            background: #fff1f0;
+            border: 1px solid #f4c3c3;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 12px
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 16px
+        }
+
+        .actions button {
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 16px;
+            cursor: pointer;
+            font-weight: 700
+        }
+
+        .primary {
+            background: #b7192d;
+            color: white
+        }
+
+        .secondary {
+            background: #edf1f5;
+            color: #202d3d
+        }
+
+        .actions button:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+        .preview-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 10px;
+            margin: 0 0 14px
+        }
+
+        .preview-top h2 {
+            margin: 0;
+            font-size: 19px
+        }
+
+        .preview-top p {
+            margin: 4px 0 0;
+            color: #748093;
+            font-size: 13px
+        }
+
+        .preview-shell {
+            overflow: auto;
+            border-radius: 12px;
+            box-shadow: 0 14px 45px #26334718;
+            background: #dce1e7;
+            padding: 22px
+        }
+
+        .receipt {
+            width: 794px;
+            min-height: 1123px;
+            background: #fff;
+            color: #171717;
+            padding: 46px 48px 30px;
+            font-family: 'Noto Sans Lao', Inter, sans-serif;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .receipt-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px
+        }
+
+        .logo {
+            width: 112px;
+            height: 112px;
+            object-fit: contain;
+            object-position: left center
+        }
+
+        .logo-fallback {
+            font-size: 67px;
+            font-weight: 800;
+            line-height: 112px;
+            color: #111
+        }
+
+        .shop {
+            margin-top: 12px;
+            line-height: 1.8;
+            font-size: 13px
+        }
+
+        .shop strong {
+            font-size: 16px
+        }
+
+        .bill-title {
+            color: white;
+            background: #c01a2d;
+            padding: 11px 23px;
+            font-size: 28px;
+            font-weight: 700;
+            min-width: 190px;
+            text-align: center
+        }
+
+        .meta {
+            margin-top: 12px;
+            margin-left: auto;
+            background: #e5e5e5;
+            padding: 11px 14px;
+            line-height: 1.9;
+            font-size: 13px
+        }
+
+        .recipient {
+            background: #c01a2d;
+            color: white;
+            margin-top: 27px;
+            padding: 11px 15px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 44px;
+            overflow-wrap: anywhere
+        }
+
+        .bill-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 30px;
+            table-layout: fixed
+        }
+
+        .bill-table th,
+        .bill-table td {
+            border: 1.4px solid #222;
+            padding: 10px 8px;
+            word-break: break-word
+        }
+
+        .bill-table th {
+            background: #bdbdbd;
+            text-align: center;
+            font-size: 13px
+        }
+
+        .bill-table td {
+            vertical-align: top
+        }
+
+        .bill-table .num {
+            text-align: right;
+            white-space: nowrap
+        }
+
+        .bill-table .qty {
+            text-align: center
+        }
+
+        .bill-table .subtotal {
+            background: #eaeaea
+        }
+
+        .bill-table .green {
+            background: #8acb80;
+            font-weight: 800
+        }
+
+        .bill-table .deposit {
+            background: #ededed;
+            font-weight: 700
+        }
+
+        .bill-table .balance {
+            background: #bf192c;
+            color: white;
+            font-weight: 800
+        }
+
+        .bill-table .credit {
+            color: #b91c2d
+        }
+
+        .bill-table .label {
+            text-align: right
+        }
+
+        .notes {
+            display: grid;
+            grid-template-columns: 1fr 135px;
+            gap: 12px;
+            margin-top: 28px;
+            line-height: 1.75;
+            font-size: 13px
+        }
+
+        .notes strong {
+            display: block
+        }
+
+        .note-text {
+            white-space: pre-line;
+            overflow-wrap: anywhere
+        }
+
+        .stamp {
+            text-align: center;
+            align-self: end;
+            color: #9ca3aa
+        }
+
+        .stamp img {
+            width: 105px;
+            height: 105px;
+            object-fit: contain;
+            opacity: .3;
+            margin: auto
+        }
+
+        .footer {
+            margin-top: auto;
+            padding: 14px;
+            background: #bd1a2b;
+            color: white;
+            text-align: center;
+            line-height: 1.7;
+            font-size: 13px
+        }
+
+        .help {
+            font-size: 12px;
+            color: #6a7685;
+            margin-top: 10px;
+            line-height: 1.5
+        }
+
+        .locked {
+            padding: 40px;
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px
+        }
+
+        .auth-loading #application {
+            display: none
+        }
+
+        @media(max-width:900px) {
+            .page {
+                grid-template-columns: 1fr;
+                padding: 16px
+            }
+
+            .preview-shell {
+                padding: 12px
+            }
+
+            .top {
+                padding: 15px
+            }
+
+            .fields {
+                gap: 10px
+            }
+        }
+
+        @media print {
+
+            .top,
+            .controls,
+            .preview-top {
+                display: none !important
+            }
+
+            .page {
+                display: block;
+                padding: 0
+            }
+
+            .preview-shell {
+                padding: 0;
+                overflow: visible;
+                box-shadow: none;
+                background: white
+            }
+
+            .receipt {
+                width: 100%;
+                min-height: 0;
+                padding: 15mm
+            }
+
+            .preview {
+                display: block
+            }
+
+            @page {
+                size: A4;
+                margin: 0
+            }
+        }
+    </style>
+</head>
+
+<body class="auth-loading">
+    <div id="authMessage" class="locked" hidden>ກຳລັງກວດສອບສິດ...</div>
+    <div id="application">
+        <header class="top">
+            <div class="brand">GOLF DESIGN <span style="font-weight:400;opacity:.65">/ ADMIN</span></div><a
+                href="admin-gallery.html">ກັບໜ້າຈັດການເສື້ອ</a>
+        </header>
+        <main class="page">
+            <section class="controls">
+                <div class="intro">
+                    <h1>ເຮັດບຶນມັດຈຳ</h1>
+                    <p>ກອກຂໍ້ມູນລູກຄ້າ ແລະ ລາຍການເສື້ອ ລະບົບຈະຄຳນວນໃຫ້ທັນທີ</p>
+                </div>
+                <div class="panel">
+                    <h2>ຂໍ້ມູນບິນ ແລະ ລູກຄ້າ</h2>
+                    <div class="fields">
+                        <div class="field"><label for="billDate">ວັນທີ</label><input id="billDate" type="date"></div>
+                        <div class="field"><label for="billNumber">ເລກທີບິນ</label><input id="billNumber"
+                                placeholder="GF500/10" maxlength="40"></div>
+                        <div class="field"><label for="customer">ຊື່ລູກຄ້າ</label><input id="customer"
+                                placeholder="ຊື່ລູກຄ້າ / ທີມ" maxlength="100"></div>
+                        <div class="field"><label for="phone">ບັນຊີລູກຄ້າ</label><input id="phone" type="tel"
+                                placeholder="020 ..." maxlength="40"></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <h2>ລາຍການເສື້ອ</h2>
+                    <div id="items" class="items"></div><button id="addItem" type="button" class="add">+
+                        ເພີ່ມລາຍການເສື້ອ</button>
+                    <div class="fields" style="margin-top:16px">
+                        <div class="field full"><label for="promotion">ເລືອກລາຄາ ແລະ ໂປຣໂມຊັ່ນ</label><select
+                                id="promotion">
+                                <option value="10:5">ເອົາໂປຣ 10 ແຖມ 5 — ລາຄາຕາມແບບເສື້ອ</option>
+                                <option value="none">ບໍ່ເອົາໂປຣ — 150.000 ₭ / ຜືນ</option>
+                                <option value="custom">ກຳໜົດລາຄາເອງ — ບໍ່ມີແຖມ</option>
+                            </select></div>
+                    </div>
+                    <p class="hint">ກອກຕາມຈຳນວນຕົວທີ່ຄິດເງິນ ໂປຣ 10 ແຖມ 5
+                        ຈະລວມຈຳນວນຈາກທຸກລາຍການແລ້ວເພິ່ມຂອງແຖມຕາມຈຳນວນຊຸດ
+                        ສ່ວນລາຄາກຳໜົດເອງໃຫ້ພິມລາຄາຕໍ່ໂຕໃນແຕ່ລະລາຍການ</p>
+                </div>
+                <div class="panel">
+                    <h2>ການຊຳລະເງິນ</h2>
+                    <div class="fields">
+                        <div class="field"><label for="designPaid">ມັດຈຳອອກແບບທີ່ຊຳລະແລ້ວ (₭)</label><input
+                                id="designPaid" type="number" min="0" step="1" value="100000"></div>
+                        <div class="field"><label for="bank">ເລກບັນຊີ</label><input id="bank" value="010120001838499001"
+                                maxlength="50"></div>
+                        <div class="field full"><label for="account">ຊື່ບັນຊີ</label><input id="account"
+                                value="Kammakan latsaath" maxlength="100"></div>
+                        <div class="field full"><label for="notes">ໝາຍເຫດເທິ່ງບິນ</label><textarea id="notes"
+                                rows="3">ລູກຄ້າມັດຈຳຜະລິດ 50% ຂອງລາຄາລວມ ແລະ ຊຳລະສ່ວນທີ່ເຫຼືອຫຼັງຜະລິດສຳເລັດ\nໄລຍະຜະລິດປະມານ 7–12 ມື້</textarea>
+                        </div>
+                    </div>
+                    <p class="hint">ມັດຈຳ 50% ຄິດຈາກລາຄາເສື້ອທັ້ງໝົດ ແລ້ວນຳເງິນມັດຈຳອອກແບບທີ່ຊຳລະແລ້ວມາຫັກ</p>
+                </div>
+                <div class="panel">
+                    <h2>ສະຫຼຸບຍອດ</h2>
+                    <div class="summary" id="summary"></div>
+                    <div id="validation" class="warning" hidden></div>
+                    <div class="actions"><button id="download" class="primary" type="button">ດາວໂຫຼດຮູບ
+                            PNG</button><button id="copy" class="secondary" type="button">ຄັດລອກຮູບ</button><button
+                            id="print" class="secondary" type="button">ພິມ / PDF</button></div>
+                    <p class="help" id="status" role="status" aria-live="polite">ການຄັດລອກຮູບພາບຕ້ອງໃຊ້ HTTPS
+                        ແລະ ບາວເຊີ້ທີ່ຮອງຮັບ</p>
+                </div>
+            </section>
+            <section class="preview">
+                <div class="preview-top">
+                    <div>
+                        <h2>ຕົວຢ່າງບິນ</h2>
+                        <p>ຮູບແບບຕາມຕົວຢ່າງ ກວດສອບກ່ອນສົ່ງໃຫ້ລູກຄ້າ</p>
+                    </div><span style="font-size:12px;color:#788495">A4</span>
+                </div>
+                <div class="preview-shell">
+                    <article class="receipt" id="receipt">
+                        <div class="receipt-header">
+                            <div><img class="logo" id="billLogo" src="img/GOLF%20DESGIN%20LOGO.png" alt="GOLF DESIGN"
+                                    onerror="this.hidden=true;document.getElementById('logoFallback').hidden=false">
+                                <div class="logo-fallback" id="logoFallback" hidden>G</div>
+                                <div class="shop"><strong>ຮ້ານຂາຍເຄື່ອງກິລາພິມລາຍ Golf-football store</strong><br>ບ້ານ
+                                    ຕານມີໄຊ ເມືອງ ໄຊທານີ ແຂວງ ນະຄອນຫຼວງວຽງຈັນ<br>Email: golfkammakane@gmail.com<br>ໂທ:
+                                    020 55250997</div>
+                            </div>
+                            <div>
+                                <div class="bill-title">ໃບຮັບເງິນ</div>
+                                <div class="meta">
+                                    <div>ວັນທີ: <span id="rDate">-</span></div>
+                                    <div>ເລກທີ: <span id="rNo">-</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="recipient"><span>ສົ່ງເຖິງ: <strong id="rCustomer">-</strong></span><span>TEL:
+                                <strong id="rPhone">-</strong></span></div>
+                        <table class="bill-table">
+                            <colgroup>
+                                <col style="width:40%">
+                                <col style="width:12%">
+                                <col style="width:20%">
+                                <col style="width:28%">
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th>ລາຍການ</th>
+                                    <th>ຈຳນວນ</th>
+                                    <th>ລາຄາ / ໂຕ</th>
+                                    <th>ລາຄາລວມ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="billRows"></tbody>
+                            <tbody>
+                                <tr class="green">
+                                    <td>ລວມລາຄາເສື້ອ</td>
+                                    <td class="qty" id="rTotalQty">0</td>
+                                    <td></td>
+                                    <td class="num" id="rGross">0</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="label">ມັດຈຳອອກແບບຊຳລະແລ້ວ</td>
+                                    <td class="num credit" id="rCredit">-0</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="label">ຍອດຄົງເຫຼືອຫຼັງຫັກມັດຈຳອອກແບບ</td>
+                                    <td class="num" id="rOwed">0</td>
+                                </tr>
+                                <tr class="deposit">
+                                    <td colspan="3" class="label">ມັດຈຳຜະລິດ 50% (ຫັກມັດຈຳແລ້ວ)</td>
+                                    <td class="num" id="rNow">0</td>
+                                </tr>
+                                <tr class="balance">
+                                    <td colspan="3" class="label">ຍອດຊຳລະຫຼັງຜະລິດສຳເລັດ</td>
+                                    <td class="num" id="rLater">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="notes">
+                            <div><strong>ໝາຍເຫດ</strong>
+                                <div id="rNotes" class="note-text"></div>
+                                <div>ເລກບັນຊີ: <span id="rBank"></span></div>
+                                <div>ຊື່ບັນຊີ: <span id="rAccount"></span></div>
+                            </div>
+                            <div class="stamp">ລາຍເຊັນ<img src="img/GOLF%20DESGIN%20LOGO.png" alt=""
+                                    onerror="this.hidden=true"></div>
+                        </div>
+                        <div class="footer">ຖ້າທ່ານມີຄຳຖາມ ກະລຸນາຕິດຕໍ່<br>ຮ້ານ Golf-Design ຕັ້ງຢູ່ທີ່ ບ້ານ ຄຳຮຸ່ງ, ເມືອງ ໄຊທານີ, ແຂວງ ນະຄອນລວງວຽງຈັນ ຕິດຕໍ່: 020 55250997</div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        'use strict';
+        const $ = s => document.querySelector(s); const fmt = n => Math.round(n).toLocaleString('de-DE'); const money = n => `${fmt(n)} ₭`; const text = (s, v) => { $(s).textContent = v };
+        const types = [['short', 'ເສື້ອແຂນສັ້ນບໍ່ມີຄໍ', 195000], ['shortcollar', 'ເສື້ອແຂນສັ້ນມີຄໍ', 215000], ['long', 'ເສື້ອແຂນຍາວບໍ່ມີຄໍ', 215000], ['longcollar', 'ເສື້ອແຂນຍາວມີຄໍ', 235000]];
+        const itemHost = $('#items'); let state = { valid: false };
+        function syncItemPrice(item) { const mode = $('#promotion').value; const kind = item.querySelector('.kind').value; const price = item.querySelector('.price'); const entry = types.find(t => t[0] === kind); price.readOnly = mode !== 'custom'; if (mode === '10:5') price.value = entry[2]; else if (mode === 'none') price.value = 150000; }
+        function makeItem() { const item = document.createElement('div'); item.className = 'item'; const options = types.map(t => `<option value="${t[0]}">${t[1]}</option>`).join(''); item.innerHTML = `<div class="item-head"><span>รายการเสื้อ</span><button type="button" class="remove">ลบรายการ</button></div><div class="fields"><div class="field full"><label>แบบเสื้อ</label><select class="kind">${options}</select></div><div class="field"><label>จำนวนคิดเงิน (ตัว)</label><input class="qty" type="number" min="0" max="100000" step="1" value="10"></div><div class="field"><label>ราคาต่อตัว (₭)</label><input class="price" type="number" min="0" max="1000000000" step="1" value="195000"></div></div>`; const kind = item.querySelector('.kind'); kind.addEventListener('change', () => { syncItemPrice(item); update() }); item.querySelector('.remove').addEventListener('click', () => { if (itemHost.children.length > 1) { item.remove(); update() } }); item.addEventListener('input', update); itemHost.appendChild(item); syncItemPrice(item) }
+        function integer(v) { return /^\d+$/.test(String(v)) && Number.isSafeInteger(Number(v)) ? Number(v) : NaN }
+        function appendRow(label, qty, unit, total, cls = '') { const tr = document.createElement('tr'); if (cls) tr.className = cls;[label, qty, unit, total].forEach((x, i) => { const td = document.createElement('td'); td.textContent = x; if (i === 1) td.className = 'qty'; if (i >= 2) td.className = 'num'; tr.appendChild(td) }); $('#billRows').appendChild(tr) }
+        function update() {
+            const errors = []; const rows = [...itemHost.children].map(item => { const kind = item.querySelector('.kind').value; const type = types.find(t => t[0] === kind); const qty = integer(item.querySelector('.qty').value); const price = integer(item.querySelector('.price').value); const name = type[1]; if (!Number.isFinite(qty) || qty > 100000 || !Number.isFinite(price) || price > 1000000000) errors.push('กรุณากรอกจำนวนและราคาเป็นจำนวนเต็มที่ถูกต้อง'); return { name: name || 'ລາຍການກຳນົດເອງ', qty: qty || 0, price: price || 0 } }); const totalPaid = rows.reduce((a, r) => a + r.qty, 0); const gross = rows.reduce((a, r) => a + r.qty * r.price, 0); const credit = integer($('#designPaid').value); const promotion = $('#promotion').value; if (!totalPaid) errors.push('ກະລຸນາໃສ່ຈຳນວນເສື້ອຢ່າງໜ້ອຍ 1 ໂຕ'); if (!gross) errors.push('ກະລຸນາໃສ່ລາຄາຫຼາຍກວ່າ 0'); if (!Number.isSafeInteger(gross)) errors.push('ຍອດລວມສູງເກິນຂອບເຂດທີ່ຄຳນວນໄດ້'); const first = Math.ceil(gross / 2), later = gross - first; const applied = Number.isFinite(credit) ? credit : 0; if (!Number.isFinite(credit)) errors.push('ກະລຸນາໃສ່ມັດຈຳອອກແບບເປັນຈຳນວນເຕັມ'); if (applied > first) errors.push('ມັດຈຳອອກແບບຫຼາຍກວ່າຍອດ 50% ກະລຸນາກວດສອບ'); const now = Math.max(0, first - applied); const owed = gross - applied; const freebies = promotion === '10:5' ? Math.floor(totalPaid / 10) * 5 : 0; const total = totalPaid + freebies;
+            $('#billRows').replaceChildren(); rows.forEach(r => appendRow(r.name, String(r.qty), fmt(r.price), fmt(r.qty * r.price), 'subtotal')); if (freebies) appendRow('ເສື້ອແຖມ (ໂປຣໂມຊັນ)', String(freebies), '0', '0');
+            text('#rTotalQty', String(total)); text('#rGross', fmt(gross)); text('#rCredit', `-${fmt(applied)}`); text('#rOwed', fmt(owed)); text('#rNow', fmt(now)); text('#rLater', fmt(later)); text('#rCustomer', $('#customer').value.trim() || '-'); text('#rPhone', $('#phone').value.trim() || '-'); text('#rNo', $('#billNumber').value.trim() || '-'); const d = $('#billDate').value; text('#rDate', d ? d.split('-').reverse().join('.') : '-'); text('#rBank', $('#bank').value.trim() || '-'); text('#rAccount', $('#account').value.trim() || '-'); text('#rNotes', $('#notes').value.replaceAll('\\n', '\n'));
+            $('#summary').replaceChildren();[['ຈຳນວນເສື້ອ', `${fmt(totalPaid)} ตัว`], ['ຈຳນວນແຖມ', `${fmt(freebies)} ໂຕ`], ['ຈຳນວນເສື້ອທັ້ງໝົດ', `${fmt(total)} ໂຕ`], ['ລາຄາເສື້ອທັ້ງໝົດ', money(gross)], ['ມັດຈຳອອກແບບທີ່ຊຳລະແລ້ວ', `− ${money(applied)}`], ['ຍອດທີ່ຍັງຕ້ອງຊຳລະທັ້ງໝົດ', money(owed)], ['ຊຳລະຕອນສັ່ງຜະລິດ', money(now)], ['ຊຳລະຫຼັງຜະລິດແລ້ວ', money(later)]].forEach(([label, val], idx) => { const line = document.createElement('div'); line.className = 'sumline' + (idx >= 6 ? ' total' : ''); const a = document.createElement('span'); a.textContent = label; const b = document.createElement('strong'); b.textContent = val; line.append(a, b); $('#summary').append(line) }); $('#validation').hidden = !errors.length; $('#validation').textContent = errors[0] || ''; state = { valid: !errors.length }; $('#download').disabled = !state.valid; $('#copy').disabled = !state.valid;
+        }
+        async function png() { if (!state.valid) throw new Error('ກະລຸນາກວດສອບກ່ອນສ້າງຮູບ'); if (typeof html2canvas !== 'function') throw new Error('ໂຫຼດລະບົບສ້າງຮູບພາບບໍ່ສຳເລັດ ກະລຸນາກວດສອບອິນເຕີເນັດ'); if (document.fonts?.ready) await document.fonts.ready; const canvas = await html2canvas($('#receipt'), { backgroundColor: '#ffffff', scale: 2, useCORS: true, logging: false }); return new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('ບໍ່ສາມາດສ້າງຮູບພາບໄດ້')), 'image/png')) }
+        $('#addItem').addEventListener('click', () => { makeItem(); update() }); document.querySelectorAll('.controls input,.controls select,.controls textarea').forEach(el => el.addEventListener('input', update)); $('#promotion').addEventListener('change', () => { [...itemHost.children].forEach(syncItemPrice); update() });
+        $('#download').addEventListener('click', async () => { try { $('#status').textContent = 'ກຳລັງສ້າງຮູບພາບ...'; const blob = await png(); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `golf-design-bill-${($('#billNumber').value.trim() || $('#billDate').value || 'receipt').replace(/[^a-zA-Z0-9_-]/g, '-')}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 30000); $('#status').textContent = 'ດາວໂຫຼດຮູບພາບແລ້ວ' } catch (e) { $('#status').textContent = e.message } });
+        $('#copy').addEventListener('click', async () => { try { if (!window.isSecureContext || !navigator.clipboard?.write || typeof ClipboardItem === 'undefined') throw new Error('ບາວເຊີ້ນີ້ຄັດລອກຮູບພາບບໍ່ໄດ້ ໃຫ້ໃຊ້ປຸ່ມດາວໂຫຼດ PNG'); $('#status').textContent = 'ກຳລັງຄັດລອກຮູບພາບ...'; const imagePromise = png(); await navigator.clipboard.write([new ClipboardItem({ 'image/png': imagePromise })]); $('#status').textContent = 'ຄັດລອກຮູບພາບແລ້ວ ສາມາດກົດ Ctrl+V ເພື່ອວາງໄດ້' } catch (e) { $('#status').textContent = `ຄັດລອກຮູບພາບບໍ່ໄດ້: ${e.message} — ໃຊ້ດາວໂຫລດ PNG ແທນ` } });
+        $('#print').addEventListener('click', () => { if (state.valid) window.print(); else $('#status').textContent = 'ກະລຸນາກວດສອບຂໍ້ມູນກ່ອນພິມ' });
+        const today = new Date(); $('#billDate').value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`; makeItem(); update();
+        (async () => { const msg = $('#authMessage'); try { if (typeof window.protectAdminPage !== 'function') throw new Error('ບໍ່ພົບການເຂົ້າສູ່ລະບົບ ກະລຸນາເປິດໜ້ານີ້ໃນໜ້າ Admin'); const ok = await window.protectAdminPage(); if (!ok) return; document.body.classList.remove('auth-loading') } catch (e) { msg.hidden = false; msg.textContent = e.message; } })();
+    </script>
+</body>
+
+</html>
